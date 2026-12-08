@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fr0mrain · прайс-лист битов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0b0b0e;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #e5e5ea;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: radial-gradient(circle at 10% 20%, rgba(70, 130, 200, 0.08) 0%, transparent 30%),
+                        radial-gradient(circle at 90% 80%, rgba(180, 80, 200, 0.06) 0%, transparent 35%);
+    }
+
+    .pricing-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .artist-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .artist-name {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.2;
+      text-shadow: 0 0 20px rgba(180, 200, 255, 0.15);
+      display: inline-block;
+      background: linear-gradient(135deg, #ffffff 0%, #b0b8d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .artist-tagline {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: #9ca3b0;
+      margin-top: 1rem;
+      letter-spacing: 0.7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: inline-block;
+      padding-bottom: 0.6rem;
+    }
+
+    .genre-badge {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .genre-badge span {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.3rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: #cbd0dd;
+      backdrop-filter: blur(4px);
+      transition: 0.2s;
+    }
+
+    .genre-badge span:hover {
+      border-color: rgba(150, 180, 255, 0.4);
+      background: rgba(80, 120, 200, 0.1);
+    }
+
+    /* карточки */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .price-card {
+      background: rgba(20, 20, 28, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 28px;
+      padding: 2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    .price-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(120, 160, 255, 0.25);
+      box-shadow: 0 24px 40px -12px rgba(0, 30, 80, 0.5);
+    }
+
+    .price-card--featured {
+      border-color: rgba(100, 150, 255, 0.3);
+      background: linear-gradient(145deg, rgba(28, 30, 42, 0.95), rgba(16, 18, 26, 0.95));
+    }
+
+    .plan-name {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #f0f2f8;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-sub {
+      font-size: 0.9rem;
+      color: #8d93a6;
+      font-weight: 400;
+      margin-bottom: 1.2rem;
+      border-left: 2px solid rgba(100, 150, 255, 0.4);
+      padding-left: 0.8rem;
+    }
+
+    .price-amount {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin: 0.8rem 0 0.4rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+    }
+
+    .price-currency {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #9ca3b0;
+    }
+
+    .price-note {
+      font-size: 0.8rem;
+      color: #777e91;
+      margin-bottom: 1.8rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 2rem;
+      flex: 1;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #cbd0dd;
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .feature-list .check {
+      color: #7f9cf5;
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .feature-list .desc {
+      font-weight: 300;
+    }
+
+    .feature-list strong {
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .card-cta {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 60px;
+      padding: 0.9rem 1rem;
+      text-align: center;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #e0e4f0;
+      letter-spacing: 0.3px;
+      transition: 0.25s;
+      cursor: default;
+      margin-top: 0.5rem;
+    }
+
+    .price-card--featured .card-cta {
+      background: linear-gradient(135deg, #3e4c7a, #2c3452);
+      border-color: rgba(130, 170, 255, 0.4);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(50, 90, 200, 0.3);
+    }
+
+    .price-card:hover .card-cta {
+      background: rgba(80, 110, 210, 0.2);
+      border-color: rgba(120, 160, 255, 0.5);
+    }
+
+    .price-card--featured:hover .card-cta {
+      background: linear-gradient(135deg, #4c5d92, #353f62);
+      border-color: rgba(150, 190, 255, 0.6);
+    }
+
+    /* нижняя инфа */
+    .usage-terms {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem 2rem;
+      padding: 1.8rem 2rem;
+      background: rgba(18, 18, 24, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      margin-top: 1.8rem;
+    }
+
+    .terms-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.88rem;
+      color: #acb2c4;
+    }
+
+    .terms-item .emoji {
+      font-size: 1.3rem;
+      filter: grayscale(0.2);
+    }
+
+    .terms-item strong {
+      font-weight: 600;
+      color: #e0e6f5;
+    }
+
+    .footer-note {
+      margin-top: 2.2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #5f667a;
+      letter-spacing: 0.3px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      padding-top: 1.5rem;
+    }
+
+    /* адаптив */
+    @media (max-width: 650px) {
+      body {
+        padding: 1.5rem 1rem;
+      }
+
+      .artist-name {
+        font-size: 2.2rem;
+      }
+
+      .price-card {
+        padding: 1.6rem 1.4rem;
+      }
+
+      .price-amount {
+        font-size: 1.9rem;
+      }
+
+      .usage-terms {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .artist-name {
+        font-size: 1.9rem;
+      }
+
+      .genre-badge span {
+        font-size: 0.75rem;
+        padding: 0.25rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pricing-container">
+    <!-- шапка -->
+    <header class="artist-header">
+      <h1 class="artist-name">fr0mrain. </h1>
+      <div class="artist-tagline">Биты · Лицензии · Звук</div>
+      <div class="genre-badge">
+        <span>Alternative Rock</span>
+        <span>Post-Punk</span>
+        <span>Indie</span>
+      </div>
+    </header>
+
+    <!-- карточки прайса -->
+    <div class="cards-grid">
+      <!-- MP3 лизинг -->
+      <article class="price-card">
+        <h2 class="plan-name">Basic</h2>
+        <div class="plan-sub">Базовый · для демо и соцсетей</div>
+        <div class="price-amount">1 000 <span class="price-currency">₽</span></div>
+        <div class="price-note">Единоразовый платёж</div>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> <span class="desc"><strong>MP3</strong> 320 kbps</span></li>
+          <li><span class="check">✓</span> <span class="desc">Использование в <strong>соцсетях</strong> (клипы, сторис)</span></li>
+          <li><span class="check">✓</span> <span class="desc">Некоммерческие видео и демо</span></li>
+          <li><span class="check">✓</span> <span class="desc">Концертное исполнение (без записи)</span></li>
+		  <li><span class="check">❌︎</span> <span class="desc">Стриминговые Площадки</span></li>
+		  <li><span class="check">❌︎</span> <span class="desc">Монетизация</span></li>
+        </ul>
+      </article>
+
+      <!-- WAV лизинг (популярный) -->
+      <article class="price-card price-card--featured">
+        <h2 class="plan-name">Standart</h2>
+        <div class="plan-sub">Рекомендуемый · Студийное качество</div>
+        <div class="price-amount">4 500 <span class="price-currency">₽</span></div>
+        <div class="price-note">Единоразовый платёж</div>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> <span class="desc"><strong>MP3 + WAV</strong> (24 bit / 48 kHz)</span></li>
+          <li><span class="check">✓</span> <span class="desc">Коммерческое использование в <strong>клипах</strong></span></li>
+          <li><span class="check">✓</span> <span class="desc">Концерты и живые выступления</span></li>
+          <li><span class="check">✓</span> <span class="desc">Соцсети, стриминги (без эксклюзива)</span></li>
+          <li><span class="check">✓</span> <span class="desc">До 100 000 прослушиваний</span></li>
+        </ul>
+      </article>
+
+      <!-- Stems лизинг -->
+      <article class="price-card">
+        <h2 class="plan-name">Unlimited</h2>
+        <div class="plan-sub">Поканальные файлы · Гибкий микс</div>
+        <div class="price-amount">7 500 <span class="price-currency">₽</span></div>
+        <div class="price-note">Единоразовый платёж</div>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> <span class="desc"><strong>MP3 + WAV + Stems</strong> (поканально)</span></li>
+          <li><span class="check">✓</span> <span class="desc">Полное коммерческое использование</span></li>
+          <li><span class="check">✓</span> <span class="desc">Клипы, концерты, соцсети, мерч</span></li>
+          <li><span class="check">✓</span> <span class="desc">До 500 000 прослушиваний</span></li>
+          <li><span class="check">✓</span> <span class="desc">Возможность ремикса (с указанием автора)</span></li>
+        </ul>
+      </article>
+
+      <!-- Эксклюзив -->
+      <article class="price-card">
+        <h2 class="plan-name">Exclusive</h2>
+        <div class="plan-sub">Полный выкуп прав · только вы</div>
+        <div class="price-amount">12 000 <span class="price-currency">₽</span></div>
+        <div class="price-note">От 12 000 ₽ · Финальная цена</div>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> <span class="desc"><strong>MP3, WAV, Stems</strong> + проектный файл</span></li>
+          <li><span class="check">✓</span> <span class="desc">Эксклюзивные права (бит удаляется из каталога)</span></li>
+          <li><span class="check">✓</span> <span class="desc">Неограниченное использование в любых целях</span></li>
+          <li><span class="check">✓</span> <span class="desc">Без ограничений по прослушиваниям/тиражам</span></li>
+          <li><span class="check">✓</span> <span class="desc">Передача прав по договору</span></li>
+
+        </ul>
+      </article>
+    </div>
+    <!-- подпись -->
+    <div class="footer-note">
+      fr0mrain · alternative rock / post-punk / indie --------
+Лицензия вступает в силу после оплаты. После перевода необходимо устно и письменно подтвердить, что вы приобретаете конкретный бит именно у меня, по выбранной вами лицензии и полностью согласны с её условиями. При выходе за рамки выбранного тарифа требуется доплата до Unlimited или Exclusive.
+    </div>
+  </div>
+</body>
+</html>
